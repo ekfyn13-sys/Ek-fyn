@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "EKFYN",
+  "short_name": "EKFYN",
+  "description": "Where artists share what they make, and anime art finds its people.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f0e1",
+  "theme_color": "#6b7036",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
