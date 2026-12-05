@@ -257,7 +257,24 @@ main h3,.psearch,.cats{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
 #ekVf button{padding:8px 12px}
 #ekVf [hidden]{display:none}
 @media (min-width:900px){#ekVf{bottom:20px;left:auto;right:20px;margin:0}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#6b7036"><meta name="application-name" content="EKFYN"><meta name="apple-mobile-web-app-title" content="EKFYN">
-<style id="ek-inst-css">#ekIn{position:fixed;left:12px;right:12px;bottom:150px;z-index:89;max-width:440px;margin:0 auto;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0003;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ekIn p{flex:1 1 180px;font-size:14px;line-height:1.35}#ekIn button{padding:8px 12px}@media (min-width:900px){#ekIn{bottom:90px;left:auto;right:20px;margin:0}}</style></head><body>
+<style id="ek-inst-css">#ekIn{position:fixed;left:12px;right:12px;bottom:150px;z-index:89;max-width:440px;margin:0 auto;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0003;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ekIn p{flex:1 1 180px;font-size:14px;line-height:1.35}#ekIn button{padding:8px 12px}@media (min-width:900px){#ekIn{bottom:90px;left:auto;right:20px;margin:0}}</style><style id="ek-ip-css">
+#ekIP{position:fixed;inset:0;z-index:110;background:#000a;display:grid;place-items:center;padding:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ekIP .ipb{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:18px;padding:20px 20px 16px;box-shadow:0 18px 60px #0006}
+#ekIP .iph{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#ekIP .iph .lgi{font-size:44px;width:1em;height:1em}
+#ekIP h2{margin:0}
+#ekIP .ips{margin:10px 0 14px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);font-size:14px}
+#ekIP .ips.ok{border-color:var(--sg)}
+#ekIP .ipg{display:grid;gap:10px;margin:12px 0}
+#ekIP .ipc{border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+#ekIP .ipc.me{border-color:var(--ol);box-shadow:0 0 0 2px var(--sg) inset}
+#ekIP .ipc h3{font-size:15px;margin:0 0 4px}
+#ekIP ol{margin:4px 0 0 18px;font-size:14px;line-height:1.5}
+#ekIP ul{margin:6px 0 0 18px;font-size:14px;line-height:1.5}
+#ekIP .ipa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ekIP .ipa button{padding:10px 14px}
+#ekIP small{color:var(--mut)}
+</style></head><body>
 <div id="ring"></div>
 <div id="loader"><div class="logo"><span class="lgi"></span><span class="lgt">Ekfyn</span></div><i><b></b></i></div>
 
@@ -662,9 +679,9 @@ const tagsOf=a=>((a[0]||"")+" "+(a[2]||"")).match(/#[\p{L}\p{N}_]+/gu)||[];
 let xc="All",xs="for",xq="",hubT="polls",lbT="likes";
 function xlist(){const u=users[me],wc={},wt={};(u.likes||[]).concat(u.favs||[]).map(i=>arts[i]).filter(Boolean).forEach(a=>{wc[a[8]]=(wc[a[8]]||0)+2;wt[a[2]]=(wt[a[2]]||0)+2;tagsOf(a).forEach(t=>wt[t]=(wt[t]||0)+1)});
 const sc=i=>{const a=arts[i];return(wc[a[8]]||0)+(wt[a[2]]||0)+((u.follows||[]).includes(a[6])?3:0)+tagsOf(a).reduce((s,t)=>s+(wt[t]||0),0)+Math.min(lk(i),5)*.5+i*.001};
-const L=arts.map((a,i)=>i).filter(i=>arts[i]&&arts[i][6]!=me&&!hid(arts[i][6])&&(xc=="All"||arts[i][8]==xc)&&(!xq||(arts[i][0]+" "+arts[i][2]+" "+nm(arts[i][6])).toLowerCase().includes(xq)));
+const L=arts.map((a,i)=>i).filter(i=>arts[i]&&!hid(arts[i][6])&&(xc=="All"||arts[i][8]==xc)&&(!xq||(arts[i][0]+" "+arts[i][2]+" "+nm(arts[i][6])).toLowerCase().includes(xq)));
 L.sort(xs=="new"?(a,b)=>b-a:xs=="top"?(a,b)=>lk(b)-lk(a)||b-a:(a,b)=>sc(b)-sc(a));return L.slice(0,40)}
-const xres=()=>{const L=xlist();return L.length?`<div class="grid">${L.map(card).join("")}</div>`:"<p>Nothing here yet. Like and save artwork to personalise this page.</p>"};
+const xres=()=>{const L=xlist();return L.length?`<div class="grid">${L.map(card).join("")}</div>`:"<p>Nothing here yet. Post artwork, or like and save some, and it will show up here.</p>"};
 function exploreView(){const tg={};arts.forEach(a=>a&&tagsOf(a).forEach(t=>tg[t]=(tg[t]||0)+1));const tags=Object.keys(tg).sort((a,b)=>tg[b]-tg[a]).slice(0,12),ch=(k,v,l,on)=>`<button class="chip${on?" on":""}" data-x5="${k}" data-v5="${esc(v)}">${esc(l)}</button>`;
 return `<h2>Explore</h2><div class="psearch"><input id="xq" value="${esc(xq)}" placeholder="Search art, creators, #hashtags" aria-label="Search explore"></div><div class="cats">${["All",...CATS].map(c=>ch("xc",c,c,c==xc)).join("")}</div><div class="cats">${[["for","For you"],["top","Most liked"],["new","Newest"]].map(s=>ch("xs",s[0],s[1],s[0]==xs)).join("")}</div>${tags.length?`<h3>Trending hashtags</h3><div class="cats">${tags.map(t=>`<button class="chip" data-x5="xt" data-v5="${esc(t)}">${esc(t)} (${tg[t]})</button>`).join("")}</div>`:""}<h3>${xs=="for"?"Recommended for you":xs=="top"?"Most liked":"Newest"}</h3><div id="xres">${xres()}</div>`}
 
@@ -1487,15 +1504,82 @@ function show(html,btn){
   document.body.appendChild(chip);
   const go=chip.querySelector("#ekInGo");
   if(go)go.onclick=async()=>{
-    if(!dp)return;dp.prompt();
-    try{await dp.userChoice}catch(e){}
-    dp=null;mark();hide()
+    const d=window.__ekIP||dp;if(!d)return;d.prompt();
+    try{await d.userChoice}catch(e){}
+    dp=null;window.__ekIP=null;mark();hide()
   };
   chip.querySelector("#ekInX").onclick=()=>{mark();hide()}
 }
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;setTimeout(()=>show("Add EKFYN to your home screen to open it like an app.",true),4000)});
-addEventListener("appinstalled",()=>{dp=null;mark();hide()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;window.__ekIP=e;setTimeout(()=>show("Add EKFYN to your home screen to open it like an app.",true),4000)});
+addEventListener("appinstalled",()=>{dp=null;window.__ekIP=null;mark();hide()});addEventListener("ek-installed",()=>{dp=null;mark();hide()});
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
 if(ios)setTimeout(()=>show("To install: tap the Share button, then <b>Add to Home Screen</b>.",false),6000);
+})();
+</script><script id="ek-install-panel">
+(function(){
+const q=s=>document.querySelector(s);
+const ua=navigator.userAgent||"";
+const IOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+const AND=/android/i.test(ua);
+const dev=IOS?"ios":AND?"and":"pc";
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+
+/* 1. permanent entry in the side menu and in the mobile More sheet */
+try{
+  if(typeof IP!="undefined")IP.install='<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 21h14"/>';
+  if(typeof RAIL!="undefined"&&!RAIL.some(x=>x[0]=="install")){
+    const p=RAIL.findIndex(x=>x[0]=="profile");
+    RAIL.splice(p<0?RAIL.length:p,0,["install","install","Install app"]);
+  }
+  if(typeof railUpdate=="function")railUpdate();
+}catch(e){}
+
+/* 2. permanent link in the footer, so it is on every screen, even before login */
+const lg=q("#lg");
+if(lg&&!lg.querySelector("[data-ekinst]"))lg.insertAdjacentHTML("beforeend",' &middot; <a href="#" data-ekinst="1">Install app</a>');
+
+/* 3. the panel */
+function close(){const p=q("#ekIP");if(p)p.remove();document.removeEventListener("keydown",esc,true)}
+function esc(e){if(e.key=="Escape"){e.stopPropagation();close()}}
+function open(){
+  close();
+  const done=standalone(),can=!!window.__ekIP;
+  const st=done?'<div class="ips ok"><b>EKFYN is installed on this device.</b> You are using the app right now.</div>'
+    :can?'<div class="ips ok"><b>Ready to install.</b> Tap the button below to add EKFYN to this device.</div>'
+    :'<div class="ips">Follow the steps for your device below to add EKFYN to your home screen.</div>';
+  const card=(k,t,steps)=>'<div class="ipc'+(dev==k?' me':'')+'"><h3>'+t+(dev==k?' <small>(your device)</small>':'')+'</h3><ol>'+steps.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+  const o=document.createElement("div");
+  o.id="ekIP";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Install EKFYN");
+  o.innerHTML='<div class="ipb"><div class="iph"><span class="logo" style="font-size:44px;display:flex;align-items:center;gap:.1em"><span class="lgi"></span></span><div><h2>Install EKFYN</h2><small>Use it like an app on your phone or computer</small></div></div>'+st
+   +(can&&!done?'<div class="ipa" style="margin:0 0 6px"><button type="button" class="pri" id="ekIPgo">Install app</button></div>':'')
+   +'<div class="ipg">'
+   +card("and","Android (Chrome)",["Open this site in <b>Chrome</b>.","Tap the <b>&#8942; menu</b> at the top right.","Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>."])
+   +card("ios","iPhone or iPad (Safari)",["Open this site in <b>Safari</b>.","Tap the <b>Share</b> button (square with an arrow).","Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>."])
+   +card("pc","Computer (Chrome or Edge)",["Look at the right end of the address bar.","Click the <b>install icon</b> (a small screen with an arrow).","Click <b>Install</b>."])
+   +'</div><div class="ipc"><h3>Why install</h3><ul><li>It opens full screen, with your logo on the home screen.</li><li>It loads faster the next time.</li><li>It shows a saved copy if you have no internet. Posting and chats still need internet.</li></ul></div>'
+   +'<p style="margin-top:10px"><small>Installing only works on the real website link (https), not on a file saved on your computer.</small></p>'
+   +'<div class="ipa"><button type="button" id="ekIPx">Close</button></div></div>';
+  document.body.appendChild(o);
+  document.addEventListener("keydown",esc,true);
+  o.addEventListener("click",e=>{if(e.target===o)close()});
+  q("#ekIPx").onclick=close;try{q("#ekIPx").focus({preventScroll:true})}catch(e){}
+  const go=q("#ekIPgo");
+  if(go)go.onclick=async()=>{
+    const d=window.__ekIP;if(!d)return;
+    d.prompt();
+    try{await d.userChoice}catch(e){}
+    window.__ekIP=null;dispatchEvent(new Event("ek-installed"));close()
+  }
+}
+window.ekOpenInstall=open;
+
+/* 4. open it from the menu entry and the footer link */
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-v="install"],[data-ekinst]');
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const m=q("#more");if(m)m.remove();
+  open()
+},true);
 })();
 </script></body></html>
