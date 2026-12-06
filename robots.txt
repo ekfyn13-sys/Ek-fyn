@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ekfyn13-sys.github.io/Ek-fyn/sitemap.xml
