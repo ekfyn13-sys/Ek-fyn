@@ -1886,6 +1886,4 @@ if(S.uid!==me){S.uid=me;S.chat=[];S.res="";S.cur=null;S.file="";S.qf="";S.q=""}
 if(view=="academy"&&me&&users[me]){const v=document.querySelector("#main .view");if(v&&!v.querySelector("#aiS")){const a=v.querySelector(":scope > p")||v.querySelector("h2");if(a){a.insertAdjacentHTML("afterend",shell());paint()}}}
 if(view=="premium"){const P=document.querySelectorAll("#main .plans > .card");if(P[0]&&!P[0].dataset.ai){P[0].dataset.ai=1;const p=document.createElement("p");p.textContent=FREE+" AI images a day";P[0].insertBefore(p,P[0].querySelector("button"))}if(P[1]&&!P[1].dataset.ai){P[1].dataset.ai=1;const p=document.createElement("p");p.textContent="Unlimited AI images";const b=P[1].querySelector("button,#cancelsub");b?P[1].insertBefore(p,b):P[1].appendChild(p)}}}catch(e){}};
 })();
-</script>
-
-</body></html>
+</script><script src="ai-studio.js"></script></body></html>
