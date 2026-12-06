@@ -346,7 +346,7 @@ function go(v){view=v;$("#nav").innerHTML=tabs.map(t=>`<button data-v="${t[0]}" 
 function card(i){const a=arts[i],u=U(),l=u.likes.includes(i),f=u.favs.includes(i);
 return `<div class="card"><div class="art" data-open="${i}" style="${a[5]?"padding:0":`height:${a[3]}px;background:${gr[i%6]}`}">${a[5]?`<img src="${a[5]}" alt="${esc(a[0])}" style="width:100%;display:block">`:esc(a[0])}${(a[10]||[]).length?`<span class="imc"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>${1+a[10].length}</span>`:""}</div><div class="meta"><b>${esc(a[0])}</b><small>by <a class="lk" data-prof="${esc(a[6])}">${esc(users[a[6]]?users[a[6]].name:a[1])}</a>${isO(a[6])?' <span class="badge">&#9733; Owner</span>':""} in ${esc(a[2])}</small><div class="acts"><button data-like="${i}" class="${l?"on":""}">&#10084; ${likesOf(i)}</button><button data-fav="${i}" class="${f?"on":""}">${f?"Saved":"Save"}</button>${(a[6]==me||isO(me))?`<button class="dng cdel" data-delp="${i}" aria-label="Delete post" title="Delete post"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 5v6m4-6v6"/></svg></button>`:""}${(a[6]!=me&&me)?`<button class=\"cdel\" data-x5=\"rep\" data-t=\"post\" data-v5=\"${i}\" aria-label=\"Report post\" title=\"Report post\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 21V4m0 0h11l-2 4 2 4H5\"/></svg></button>`:""}</div></div></div>`}
 function grid(list,empty){list=list.filter(i=>arts[i]);return list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<p>${empty}</p>`}
-function person(e){const x=users[e],f=U().follows.includes(e);return `<div class="person">${avh(e)}<div style="flex:1"><a class="lk" data-prof="${esc(e)}"><b>${esc(x.name)}</b></a><br><small>${arts.filter(a=>a[6]==e).length} artworks</small></div>${e==me?"":`<button data-follow="${esc(e)}">${f?"Unfollow":"Follow"}</button><button data-collab="${esc(e)}">Request collab</button>`}</div>`}
+function person(e){const x=users[e],f=U().follows.includes(e);return `<div class="person">${avh(e)}<div style="flex:1"><a class="lk" data-prof="${esc(e)}"><b>${esc(x.name)}</b></a><br><small>${arts.filter(a=>a[6]==e).length} artworks</small></div>${e==me?"":`<button data-follow="${esc(e)}">${f?"Unfollow":"Follow"}</button><button data-collab="${esc(e)}">Request collab</button>${isO(me)?`<button data-gp="${esc(e)}">Premium</button>`:""}`}</div>`}
 function render(){const u=U(),m=$("#main");let h="";
 if(view=="gallery"){const q=query.toLowerCase(),L=arts.map((a,i)=>i).filter(i=>(cat=="All"||arts[i][8]==cat)&&arts[i].slice(0,3).join(" ").toLowerCase().includes(q)).reverse();
 h=`<h2>${q?`Results for “${esc(query)}”`:"Fresh from the community"}</h2>`+(sc=="creators"||(q&&sc!="art")?`<div style="display:grid;gap:10px;margin-bottom:14px">${Object.keys(users).filter(e=>users[e].name.toLowerCase().includes(q)).map(e=>person(e)).join("")}</div>`:"")+(sc=="creators"?"":`<div class="cats">${["All",...CATS].map(c=>`<button class="chip ${c==cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div>`+grid(L,q||cat!="All"?"No artwork matches that search.":"No artwork yet. Be the first to share with the + button."))}
@@ -354,7 +354,7 @@ if(view=="trending"){const cnt={};arts.forEach(a=>cnt[a[2]]=(cnt[a[2]]||0)+1);co
 if(false){h=`<h2>Community chat</h2><p>Chatting with other artists is a Premium feature. Premium starts at ₹19.</p><p style="margin-top:12px"><button class="pri" data-v="premium">See Premium</button></p>`}
 if(view=="community"){h=`<h2>Community</h2><div class="chat"><div id="threads"></div><div style="display:flex;flex-direction:column"><div id="msgs"></div><div class="send"><input id="mi" placeholder="Write a message" aria-label="Message"><button class="pri" id="ms">Send</button></div></div></div>`}
 if(view=="premium"){h=`<h2>Plans</h2><div class="plans"><div class="card pl"><h3>Free</h3><p class="pr">₹0</p><p>Upload and share artwork</p><p>Like, comment and follow</p><p>20 image downloads per month</p><p>View any artist’s profile</p><p>Private chat with up to 10 people</p>${isP(u)?"":"<button disabled>Your plan</button>"}</div><div class="card pl"><h3>Premium${isP(u)?' <span class="badge">&#10022; Active</span>':""}</h3><p class="pr">From ₹19</p><p>2 months ₹19 &middot; 4 months ₹49 &middot; 6 months ₹99</p><p>Unlimited private chats and public chat rooms</p><p>Unlimited image downloads</p><p>Premium badge on your profile</p><p>Listed first in Artists</p>${isP(u)?`${isO(me)?"<p>Free for you as the owner</p>":`<p>Active until ${new Date(u.until).toLocaleDateString()}</p><button id="cancelsub">Cancel Premium</button>`}`:PLANS.map(p=>`<button class="pri" data-sub="${p.id}">₹${p.rs} for ${p.m} months</button>`).join("")}</div></div>${payNote()}`}
-if(view=="profile"){const e=pe&&users[pe]?pe:me,x=users[e],own=e==me,mine=arts.map((a,i)=>i).filter(i=>arts[i][6]==e).reverse(),fol=Object.values(users).filter(v=>v.follows.includes(e)).length;h=`<div class="ban" style="background:${x.col||"var(--ol)"}"></div><div class="person">${avh(e)}<div style="flex:1"><h2 style="margin:0">${esc(x.name)} ${isO(e)?'<span class="badge">&#9733; Owner</span> ':""}${isP(x)?'<span class="badge">&#10022; Premium</span>':""}</h2><small>${mine.length} posts &middot; <a class="lk" data-fl="followers" data-e="${esc(e)}">${fol} followers</a> &middot; <a class="lk" data-fl="following" data-e="${esc(e)}">${x.follows.length} following</a></small>${x.bio?`<p>${esc(x.bio)}</p>`:""}</div>${own?(isP(x)?"":'<button class="pri" id="prem">See Premium plans</button>')+'<button id="edp">Edit profile</button><button id="out">Log out</button>':`<button class="pri" data-follow="${esc(e)}">${u.follows.includes(e)?"Unfollow":"Follow"}</button><button data-t="${esc(e)}" data-dm="1">Message</button>${isO(me)?`<button data-delu="${esc(e)}">Remove user</button>`:""}`}</div><h3>${own?"Your uploads":"Uploads"}</h3>`+grid(mine,own?"Upload your first artwork with the + button.":"No uploads yet.")+(own?`<h3>Your favourites</h3>`+grid(u.favs,"Save artworks and they will appear here.")+`<h3>Artworks you liked</h3>`+grid(u.likes,"Tap the heart on any artwork to like it."):"")}
+if(view=="profile"){const e=pe&&users[pe]?pe:me,x=users[e],own=e==me,mine=arts.map((a,i)=>i).filter(i=>arts[i][6]==e).reverse(),fol=Object.values(users).filter(v=>v.follows.includes(e)).length;h=`<div class="ban" style="background:${x.col||"var(--ol)"}"></div><div class="person">${avh(e)}<div style="flex:1"><h2 style="margin:0">${esc(x.name)} ${isO(e)?'<span class="badge">&#9733; Owner</span> ':""}${isP(x)?'<span class="badge">&#10022; Premium</span>':""}</h2><small>${mine.length} posts &middot; <a class="lk" data-fl="followers" data-e="${esc(e)}">${fol} followers</a> &middot; <a class="lk" data-fl="following" data-e="${esc(e)}">${x.follows.length} following</a></small>${x.bio?`<p>${esc(x.bio)}</p>`:""}</div>${own?(isP(x)?"":'<button class="pri" id="prem">See Premium plans</button>')+'<button id="edp">Edit profile</button><button id="out">Log out</button>':`<button class="pri" data-follow="${esc(e)}">${u.follows.includes(e)?"Unfollow":"Follow"}</button><button data-t="${esc(e)}" data-dm="1">Message</button>${isO(me)?`<button data-delu="${esc(e)}">Remove user</button><button data-gp="${esc(e)}">Premium</button>`:""}`}</div><h3>${own?"Your uploads":"Uploads"}</h3>`+grid(mine,own?"Upload your first artwork with the + button.":"No uploads yet.")+(own?`<h3>Your favourites</h3>`+grid(u.favs,"Save artworks and they will appear here.")+`<h3>Artworks you liked</h3>`+grid(u.likes,"Tap the heart on any artwork to like it."):"")}
 if(view=="people")h=`<h2>Find people</h2><div class="psearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pq" type="search" placeholder="Search artists by name" aria-label="Search profiles" value="${esc(pquery)}" autocomplete="off"></div><p id="pcount" style="color:var(--mut);margin:10px 4px"></p><div id="plist" style="display:grid;gap:10px"></div>`;
 m.innerHTML=`<div class="view">${h}</div>`;if(view=="people")showPeople();if(view=="community")chat()}
 const K=()=>thread[0]=="#"?thread:[me,thread].sort().join("|");
@@ -1580,6 +1580,57 @@ document.addEventListener("click",e=>{
   e.preventDefault();e.stopImmediatePropagation();
   const m=q("#more");if(m)m.remove();
   open()
+},true);
+})();
+</script><script id="ek-grant-premium">
+(function(){
+const q=s=>document.querySelector(s);
+const E=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5;
+const OPTS=[["m2","Add 2 months",61],["m4","Add 4 months",122],["m6","Add 6 months",183],["y1","Add 1 year",365],["life","Lifetime Premium",0],["off","Remove Premium",0]];
+function status(u){
+  if(!u)return"";
+  if(!u.premium)return"Not a Premium member.";
+  if(!u.until)return"Premium: lifetime.";
+  if(u.until>Date.now())return"Premium until "+new Date(u.until).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+".";
+  return"Premium has expired."
+}
+function openGrant(e){
+  if(!me||!isO(me)||!users[e])return;
+  const u=users[e],m=q("#modal");if(!m)return;
+  m.innerHTML='<div class="box" role="dialog" aria-label="Give Premium"><h2>Premium for '+E(u.name)+'</h2><p id="gpst" style="color:var(--mut)">'+E(status(u))+'</p><div class="gpg" style="display:grid;gap:8px;margin:12px 0">'
+    +OPTS.map(o=>'<button type="button" class="'+(o[0]=="off"?"":"pri")+'" data-gpp="'+o[0]+'" data-gpe="'+E(e)+'">'+o[1]+'</button>').join("")
+    +'</div><small style="color:var(--mut)">Only you, the owner, can do this. It takes effect straight away.</small><div style="margin-top:12px"><button id="cancel">Close</button></div></div>';
+  m.hidden=false
+}
+function apply(e,k){
+  if(!me||!isO(me)||!users[e])return;
+  const u=users[e],o=OPTS.find(x=>x[0]==k);if(!o)return;
+  let pr=true,until=0;
+  if(k=="off"){pr=false;until=0}
+  else if(k=="life"){pr=true;until=0}
+  else{
+    if(u.premium&&!u.until){say("Already a lifetime member. Nothing to add.");return}
+    const base=Math.max(Date.now(),(u.premium&&u.until)||0);
+    until=base+o[2]*DAY
+  }
+  const done=()=>{
+    u.premium=pr;u.until=until;
+    const t=q("#gpst");if(t)t.textContent=status(u);
+    say(k=="off"?"Premium removed from "+u.name:"Premium given to "+u.name);
+    try{if(typeof notify=="function"&&k!="off")notify(e,"The EKFYN owner gave you Premium. Enjoy!")}catch(x){}
+    try{render()}catch(x){}
+  };
+  if(typeof ONLINE!="undefined"&&ONLINE&&window.firebase){
+    firebase.firestore().collection("users").doc(e).update({premium:pr,until:until}).then(done).catch(x=>say("Could not change Premium ("+((x&&x.code)||"error")+")."))
+  }else{done();try{save()}catch(x){}}
+}
+function say(m){try{note(m)}catch(x){}}
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-gp]");
+  if(g){ev.preventDefault();ev.stopImmediatePropagation();openGrant(g.dataset.gp);return}
+  const p=ev.target.closest("[data-gpp]");
+  if(p){ev.preventDefault();ev.stopImmediatePropagation();apply(p.dataset.gpe,p.dataset.gpp)}
 },true);
 })();
 </script></body></html>
