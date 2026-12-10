@@ -337,8 +337,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let users=store.get("ek2_users",{}),me=store.get("ek2_me",null),view="gallery",query="",pe=null,plan="month",cat="All",sc="all",lastList=null,pendAv=null,thread="# Digital Painting",notes=["Welcome to EKFYN."],msgs=store.get("ek2_msgs",{});
 let save=()=>{store.set("ek2_users",users);store.set("ek2_me",me)};
 const U=()=>users[me];
-const isP=x=>x===users[OWNER]||(x.premium&&(!x.until||x.until>Date.now()));
-const OWNER_EMAIL="ek.fyn1.3@gmail.com";let OWNER=OWNER_EMAIL,OWNER_NAME="the EKFYN founder",isO=e=>e==OWNER,ON=()=>users[OWNER]?users[OWNER].name:OWNER_NAME;
+const isP=x=>x===users[OWNER]||OWNERS.some(i=>x===users[i])||(x.premium&&(!x.until||x.until>Date.now()));
+const OWNER_EMAIL="ek.fyn1.3@gmail.com",CO_OWNER_EMAILS=["mishrapradhyumn1@gmail.com"];let OWNER=OWNER_EMAIL,OWNERS=[],OWNER_NAME="the EKFYN founder",isO=e=>e==OWNER||OWNERS.includes(e),ON=()=>users[OWNER]?users[OWNER].name:OWNER_NAME;
 const CATS=["Digital painting","Sketch","Manga","Character design","Fan art","Landscape","Nature","Wildlife","Flowers and plants","Mountains","Ocean and water","Forest","Sunsets and sky","Reference","Other"];
 const avh=e=>{const x=users[e];return x.av?`<img class="av" src="${x.av}" alt="">`:`<div class="av" style="${x.col?"background:"+x.col:""}">${esc(x.name[0].toUpperCase())}</div>`};
 const renderAcb=()=>{$("#acb").innerHTML=avh(me)};
@@ -392,13 +392,13 @@ m.innerHTML=`<div class="view">${h}</div>`;if(view=="people")showPeople();if(vie
 const K=()=>thread[0]=="#"?thread:[me,thread].sort().join("|");
 function chat(){const t=$("#threads"),P=isP(U()),n=myDMs();
 t.innerHTML="<h4>Public rooms</h4>"+rooms.map(r=>`<button data-t="${r}" class="${r==thread?"on":""}">${P?"":IC("lock")+" "}${r}</button>`).join("")+"<h4>Private messages</h4>"+(P?"":`<small>${n} of ${FREE_DM} free chats used</small>`)+(Object.keys(users).filter(r=>r!=me).map(r=>`<button data-t="${esc(r)}" class="${r==thread?"on":""}">${esc(users[r].name)}</button>`).join("")||"<small>No other artists yet</small>");
-const k=K(),b=$("#msgs"),room=thread[0]=="#",full=!room&&!P&&thread!=OWNER&&!(msgs[k]&&msgs[k].length)&&n>=FREE_DM;
+const k=K(),b=$("#msgs"),room=thread[0]=="#",full=!room&&!P&&!isO(thread)&&!(msgs[k]&&msgs[k].length)&&n>=FREE_DM;
 if((room&&!P)||full){b.innerHTML=`<div class="lockbox">${IC("lock")}<h3>${room?"Public rooms are Premium":"You have used your 10 free chats"}</h3><p>${room?"Join the room chats with Premium. Private messages are free with up to 10 people.":"Premium gives you unlimited private chats and the public rooms."}</p><button class="pri" data-v="premium">See Premium</button></div>`;return}
 msgs[k]=msgs[k]||[];
 b.innerHTML=msgs[k].map(x=>`<div class="m ${x[0]==me?"me":""}"><small>${esc(users[x[0]]?users[x[0]].name:"Artist")}</small>${esc(x[1])}</div>`).join("")||"<p>No messages yet. Say hello.</p>";b.scrollTop=b.scrollHeight}
 function send(){const i=$("#mi"),v=i.value.trim();if(!v)return;const k=K(),P=isP(U()),room=thread[0]=="#";
 if(room&&!P){note("Public rooms are a Premium feature.");return}
-if(!room&&!P&&thread!=OWNER&&!(msgs[k]&&msgs[k].length)&&myDMs()>=FREE_DM){note("You have used your 10 free chats. Premium gives unlimited chats.");return}
+if(!room&&!P&&!isO(thread)&&!(msgs[k]&&msgs[k].length)&&myDMs()>=FREE_DM){note("You have used your 10 free chats. Premium gives unlimited chats.");return}
 msgs[k]=msgs[k]||[];msgs[k].push([me,v]);msgSync(k,v);i.value="";chat()}
 let pending="";
 const MAXIMG=10,IMGBUDGET=900000;
@@ -462,7 +462,7 @@ document.addEventListener("input",e=>{if(e.target.id=="pq"){pquery=e.target.valu
 
 const IP={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 010 6.8M18 14.4c2 .8 3.5 2.6 3.5 5.6"/>',pin:'<path d="M6 3h12v18l-6-4-6 4z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-4-8 8"/>',flame:'<path d="M12 22c4 0 7-2.8 7-6.8 0-3-2-5-3.5-7-.4 2-1.5 3-2.5 3 0-3-1.5-5.2-4-7 .3 3-4.5 5-4.5 11 0 4 3.5 6.8 7.5 6.8z"/>',bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21a2 2 0 004 0"/>'};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IP[n]}</svg>`;
-const FREE_DM=10,myDMs=()=>Object.keys(msgs).filter(k=>k[0]!="#"&&k.split("|").includes(me)&&!k.split("|").includes(OWNER)&&msgs[k].length).length;
+const FREE_DM=10,myDMs=()=>Object.keys(msgs).filter(k=>k[0]!="#"&&k.split("|").includes(me)&&!k.split("|").some(isO)&&msgs[k].length).length;
 let rq="";
 const refList=()=>arts.map((a,i)=>i).filter(i=>arts[i][8]=="Reference"&&arts[i].slice(0,3).join(" ").toLowerCase().includes(rq.toLowerCase())).reverse();
 function refsView(){return `<h2>Reference library</h2><p style="color:var(--mut);max-width:640px">Pose, colour and anime-style references shared by artists. Credit the source in the tag box, and only add images you made or have permission to share.</p><div class="psearch"><input id="rqi" placeholder="Search references: anime, pose, hands, light" value="${esc(rq)}" aria-label="Search references"><button class="pri" data-refup="1">${IC("plus")} Add</button></div><div id="rlist" style="margin-top:16px">${grid(refList(),"No references yet. Add the first one.")}</div>`}
@@ -513,20 +513,20 @@ let msgSync=()=>store.set("ek2_msgs",msgs);
 if(ONLINE){
 firebase.initializeApp(FB);const fa=firebase.auth(),db=firebase.firestore();
 let rawU={},rawP=[],rawPay={},un=[],pendName="",entered=false,rt;
-me=null;OWNER="";[users,msgs].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+me=null;OWNER="";OWNERS=[];[users,msgs].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
 const em=c=>({"auth/email-already-in-use":"That email already has an account. Log in instead.","auth/invalid-credential":"Email or password is incorrect.","auth/wrong-password":"Email or password is incorrect.","auth/user-not-found":"Email or password is incorrect.","auth/weak-password":"Password needs at least 6 characters.","auth/invalid-email":"Enter a valid email.","auth/too-many-requests":"Too many tries. Wait a moment and try again."}[c]||"Something went wrong. Try again.");
 const notify=(to,t)=>{if(!to||to==me)return;db.collection("notifs").add({to,from:me,t,ts:Date.now()}).catch(()=>{})};window.__nf=notify;
 const ids=L=>(L||[]).map(i=>arts[i]?arts[i][9]:null).filter(Boolean);
 function rebuild(){const idx={};arts.length=0;
 rawP.forEach((p,i)=>{idx[p.id]=i;arts.push([p.t,p.by,p.a,0,0,p.img,p.e,(p.c||[]).map(x=>[x.u,x.t]),p.k||"Other",p.id,p.x||[]])});
-const ix=L=>(L||[]).map(v=>idx[v]).filter(v=>v!=null);Object.keys(users).forEach(k=>delete users[k]);OWNER="";
-Object.entries(rawU).forEach(([id,d])=>{const B={};Object.entries(d.boards||{}).forEach(([n,L])=>B[n]=ix(L));users[id]={...d,likes:ix(d.likes),favs:ix(d.favs),recent:ix(d.recent),boards:B,follows:d.follows||[]};if(d.owner)OWNER=id});
+const ix=L=>(L||[]).map(v=>idx[v]).filter(v=>v!=null);Object.keys(users).forEach(k=>delete users[k]);OWNER="";OWNERS=[];
+Object.entries(rawU).forEach(([id,d])=>{const B={};Object.entries(d.boards||{}).forEach(([n,L])=>B[n]=ix(L));users[id]={...d,likes:ix(d.likes),favs:ix(d.favs),recent:ix(d.recent),boards:B,follows:d.follows||[]};if(d.owner)OWNER=id;if(d.coowner)OWNERS.push(id)});
 window.__xr&&window.__xr();clearTimeout(rt);rt=setTimeout(()=>{if(!me||!users[me])return;if(!entered){entered=true;enter()}else{renderAcb();railUpdate();const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))render()}},150)}
 async function onAuth(u){un.forEach(f=>f());un=[];entered=false;rawU={};rawP=[];rawPay={};Object.keys(msgs).forEach(k=>delete msgs[k]);
 if(!u){me=null;arts.length=0;auth(window.goSignup?"signup":"welcome");window.goSignup=false;return}
-me=u.uid;const ref=db.collection("users").doc(me),own=u.email==OWNER_EMAIL&&u.emailVerified;
-try{const sn=await ref.get();if(!sn.exists)await ref.set({name:pendName||(u.email||"Artist").split("@")[0],bio:"",likes:[],favs:[],follows:[],recent:[],boards:{},premium:false,owner:own});else if(own&&!sn.data().owner)await ref.update({owner:true})}catch(e){note("Could not open your profile. Check the Firestore rules.")}
-if(u.email==OWNER_EMAIL&&!u.emailVerified)note("Verify your email to unlock the owner tools.");
+me=u.uid;const ref=db.collection("users").doc(me),ml=(u.email||"").toLowerCase(),fo=ml==OWNER_EMAIL&&u.emailVerified,co=CO_OWNER_EMAILS.includes(ml)&&u.emailVerified,own=fo||co;
+try{const sn=await ref.get();if(!sn.exists)await ref.set({name:pendName||(u.email||"Artist").split("@")[0],bio:"",likes:[],favs:[],follows:[],recent:[],boards:{},premium:false,owner:fo,coowner:co});else{const sd=sn.data();if(fo&&!sd.owner)await ref.update({owner:true});if(co&&!sd.coowner)await ref.update({coowner:true})}}catch(e){note("Could not open your profile. Check the Firestore rules.")}
+if((ml==OWNER_EMAIL||CO_OWNER_EMAILS.includes(ml))&&!u.emailVerified)note("Verify your email to unlock the owner tools.");
 const er=()=>{};
 un.push(db.collection("users").onSnapshot(s=>{rawU={};s.forEach(d=>rawU[d.id]=d.data());rebuild()},er));
 un.push(db.collection("posts").orderBy("ts").onSnapshot(s=>{rawP=s.docs.map(d=>({id:d.id,...d.data()}));rebuild()},er));
