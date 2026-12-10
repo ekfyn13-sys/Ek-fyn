@@ -1691,7 +1691,7 @@ function mark(){
   document.querySelectorAll("#main .chtab").forEach(b=>{const on=b.dataset.ptab==t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})
 }
 document.addEventListener("click",ev=>{
-  const t=ev.target.closest("[data-ptab]");
+  const t=ev.target.closest(".chtab[data-ptab]");
   if(t){ev.preventDefault();ev.stopImmediatePropagation();document.body.dataset.ptab=t.dataset.ptab;mark();return}
   if(ev.target.closest("[data-prof]"))document.body.dataset.ptab="art"
 },true);
